@@ -1,0 +1,13 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: traffic-generator
+spec:
+  template:
+    spec:
+      containers:
+      - name: wrk
+        image: curlimages/curl:8.2.1
+        command: ["/bin/sh","-c","while true; do curl -sS http://service-a/ >/dev/null; sleep 0.5; done"]
+      restartPolicy: Never
+  backoffLimit: 0

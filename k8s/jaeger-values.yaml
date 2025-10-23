@@ -1,0 +1,23 @@
+allInOne:
+  enabled: true
+  extraArgs:
+    - "--memory.max-traces=10000"
+    - "--prometheus.server-url=http://prometheus-kube-prometheus-prometheus:9090"
+    - "--prometheus.query.support-spanmetrics-connector=true"
+  service:
+    type: ClusterIP
+
+provisionDataStore:
+  cassandra: false
+
+storage:
+  type: memory
+
+query:
+  enabled: false
+
+collector:
+  enabled: false
+
+agent:
+  enabled: false
